@@ -23,3 +23,4 @@ tests/
 ## beamer
 
 - `hiragino_beamer.tex`: `hiragino-slides` の日本語・欧文フォントと数式
+- `topline_beamer.tex`: `beamer-design-topline` の16:9レイアウト、ヘッダー、ページ番号、色変更

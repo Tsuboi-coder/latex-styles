@@ -44,6 +44,7 @@ latex-styles/
 | `hiragino-base` | 通常文書のヒラギノプリセット | 必要 |
 | `hiragino-slides` | Beamer のヒラギノプリセット | 必要 |
 | `beamer-design-ff-aug` | Frankfurt ベースの Beamer デザイン | 必要 |
+| `beamer-design-topline` | 左上見出し・右上ページ番号・アクセント線を持つ16:9 Beamer デザイン | 不要 |
 | `marp-beamer-design-flow` | Marp と寸法を揃えた Beamer デザイン | 任意（フォールバックあり） |
 
 `teststyle.sty` は数式・化学式の共有 TEXMF 読み込みを確認するテスト用パッケージです。
@@ -66,6 +67,63 @@ export LATEX_STYLES_ROOT="$HOME/Documents/Repository/latex-styles/texmf"
 
 ```tex
 \usepackage[language=japanese,layout=standard]{book1}
+```
+
+16:9のBeamerで、左上の見出し、右上のページ番号、その下のアクセント線を使用する場合は次のように読み込みます。既定色は青です。
+
+```tex
+\documentclass[aspectratio=169]{beamer}
+\usepackage{hiragino-slides} % 必要な場合のみ
+\usepackage{beamer-design-topline}
+```
+
+緑、赤、黄へ変更するには `color` オプションを指定します。`color=purple!80!black` のようなxcolorの色指定も利用できます。
+
+```tex
+\usepackage[color=green]{beamer-design-topline}
+% color=red, color=yellow も利用可能
+```
+
+文書内で色を切り替える場合は `\settoplinecolor{red}` を使います。
+
+タイトルページではBeamer標準のメタデータと `\maketitle` を使います。背景はセクション扉と同じ淡いアクセント色で、サブタイトルは指定した場合だけページ上部に表示されます。著者・所属・日付は線の下へ右揃えで配置され、タイトルページにはページ番号を表示しません。
+
+```tex
+\title{発表タイトル}
+\subtitle{任意のサブタイトル}
+\author{著者名}
+\institute{所属}
+\date{\today}
+
+\begin{document}
+\maketitle
+```
+
+罫線の下にグレーのまとめ欄を置くページでは、フレームを上寄せにして `\framesummary` を先頭に記述します。まとめ欄を使わない通常フレームへの影響はありません。
+
+```tex
+\begin{frame}[t]{結果のまとめ}
+  \framesummary{このページで最も伝えたい内容を簡潔に記述します。}
+
+  \begin{itemize}
+    \item 詳細な説明
+    \item 補足情報
+  \end{itemize}
+\end{frame}
+```
+
+ページ中央に主張を大きく表示する場合は `\claimframe` を使います。背景は現在のアクセント色を薄くした色になり、ページ番号は通常フレームと同じ右上位置に表示されます。`hiragino-slides` と併用した場合、日本語の太字にはヒラギノ角ゴシックW6が使われます。
+
+```tex
+\claimframe{このページで伝えたい主張を\\中央に大きく表示します}
+```
+
+セクションの扉ページには `\sectionframe` を使います。タイトルはアクセント色の太字、説明は小さめの黒字で表示され、両者の間の線はページ中央より少し下に置かれます。
+
+```tex
+\sectionframe
+  {セクションタイトル}
+  {このセクションで扱う内容を簡潔に説明します。}
 ```
 
 通常のarticleでは次のように読み込みます。タイトル、著者名、日付は本文1ページ目の冒頭に表示され、独立した表紙ページにはなりません。タイトルはサンセリフになり、英語ではHelvetica Neue、日本語ではヒラギノ角ゴシックを使用します。さらに英語設定では、partからsubparagraphまでの全見出しと、目次内のpart・section項目もHelvetica Neueになります。
@@ -132,6 +190,7 @@ cd "$HOME/Documents/Repository/latex-styles/tests/document"
 
 cd ../beamer
 "$HOME/latex-env/scripts/latexmk-docker" -lualatex hiragino_beamer.tex
+"$HOME/latex-env/scripts/latexmk-docker" -lualatex topline_beamer.tex
 
 cd ../../examples/document/book1/11pt
 "$HOME/latex-env/scripts/latexmk-docker" -lualatex japanese_book.tex

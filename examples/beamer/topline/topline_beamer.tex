@@ -1,0 +1,51 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+\usepackage{hiragino-slides}
+\usepackage[color=blue]{beamer-design-topline}
+
+\title{タイトルページの見出し}
+\subtitle{必要な場合だけ表示するサブタイトル}
+\author{著者名}
+\institute{所属}
+\date{2026年11月19日}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{タイトルを入力}
+  \begin{itemize}
+    \item テキストを入力
+    \item The accent is blue by default.
+  \end{itemize}
+\end{frame}
+
+\settoplinecolor{green}
+\begin{frame}{緑の見出し}
+  読み込み後にも色を変更できます。
+\end{frame}
+
+\settoplinecolor{blue}
+\begin{frame}[t]{まとめ欄付きのフレーム}
+  \framesummary{このページで最も伝えたい内容を簡潔に記述します。}
+
+  \begin{itemize}
+    \item 詳細な説明はこの領域に記述します。
+    \item 通常のBeamer要素をそのまま利用できます。
+  \end{itemize}
+\end{frame}
+
+\claimframe{主張を中央に大きく表示します}
+
+\sectionframe{セクションタイトル}{このセクションで扱う内容を簡潔に説明します。}
+
+\begin{frame}[t]{まとめ欄付きのフレーム}
+  \framesummary{Transformerでは，Attention機構の導入で，系列全体を一気に見て「\textsf{どこが重要か}」を把握できるようにした．}
+
+  \begin{itemize}
+    \item 詳細な説明はこの領域に記述します。
+    \item 通常のBeamer要素をそのまま利用できます。
+  \end{itemize}
+\end{frame}
+
+\end{document}

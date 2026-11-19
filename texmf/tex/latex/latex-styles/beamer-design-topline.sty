@@ -1,0 +1,326 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamer-design-topline}[2026/11/19 Minimal 16:9 Beamer design with a top accent line]
+
+\RequirePackage{kvoptions}
+
+\makeatletter
+\@ifclassloaded{beamer}{}{%
+  \PackageError{beamer-design-topline}
+    {This package requires the beamer class}
+    {Load it from a document whose class is beamer.}%
+}
+
+% `color=<xcolor colour>` accepts both named colours and colour expressions.
+% The four presets below use slightly darkened tones so that headings remain
+% legible on a white background.  The short forms `[green]`, `[red]`, etc. are
+% also accepted for convenience.
+\SetupKeyvalOptions{
+  family=Topline,
+  prefix=Topline@
+}
+\DeclareStringOption[blue]{color}
+\DeclareVoidOption{blue}{\renewcommand*{\Topline@color}{blue}}
+\DeclareVoidOption{green}{\renewcommand*{\Topline@color}{green}}
+\DeclareVoidOption{red}{\renewcommand*{\Topline@color}{red}}
+\DeclareVoidOption{yellow}{\renewcommand*{\Topline@color}{yellow}}
+\ProcessKeyvalOptions*
+
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+
+\definecolor{ToplineBlue}{HTML}{0B6EF3}
+\definecolor{ToplineGreen}{HTML}{159447}
+\definecolor{ToplineRed}{HTML}{D43B3B}
+\definecolor{ToplineYellow}{HTML}{C58A00}
+
+\newcommand*{\ToplineApplyColor}{%
+  \ifdefstring{\Topline@color}{blue}
+    {\colorlet{ToplineAccent}{ToplineBlue}}{%
+  \ifdefstring{\Topline@color}{green}
+    {\colorlet{ToplineAccent}{ToplineGreen}}{%
+  \ifdefstring{\Topline@color}{red}
+    {\colorlet{ToplineAccent}{ToplineRed}}{%
+  \ifdefstring{\Topline@color}{yellow}
+    {\colorlet{ToplineAccent}{ToplineYellow}}
+    {\colorlet{ToplineAccent}{\Topline@color}}}}}%
+}
+\ToplineApplyColor
+
+% Public command for changing the accent colour later in the preamble or
+% between groups of frames.  Its argument follows xcolor syntax.
+\newcommand*{\settoplinecolor}[1]{%
+  \renewcommand*{\Topline@color}{#1}%
+  \ToplineApplyColor
+  \setbeamercolor{frametitle}{fg=ToplineAccent,bg=white}%
+  \setbeamercolor{page number in head/foot}{fg=ToplineAccent,bg=white}%
+}
+
+\newlength{\ToplineSideMargin}
+\newlength{\ToplineTitleInset}
+\newlength{\ToplineTextMargin}
+\newlength{\ToplineHeaderHeight}
+\newlength{\ToplineHeaderDepth}
+\newlength{\ToplineRuleWidth}
+\newlength{\ToplineDividerRuleWidth}
+\newlength{\ToplineSectionRuleMargin}
+\newlength{\ToplineSectionTextInset}
+\newlength{\ToplineSectionSubtitleInset}
+\setlength{\ToplineSideMargin}{6.5mm}
+\setlength{\ToplineTitleInset}{3.5mm}
+\setlength{\ToplineTextMargin}{10mm}
+\setlength{\ToplineHeaderHeight}{7.5mm}
+\setlength{\ToplineHeaderDepth}{2mm}
+\setlength{\ToplineRuleWidth}{0.5mm}
+\setlength{\ToplineDividerRuleWidth}{0.75mm}
+\setlength{\ToplineSectionRuleMargin}{8mm}
+\setlength{\ToplineSectionTextInset}{6mm}
+\setlength{\ToplineSectionSubtitleInset}{6mm}
+
+\mode<presentation>{
+  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{headline}{}
+  \setbeamertemplate{footline}{}
+
+  \setbeamercolor{normal text}{fg=black,bg=white}
+  \setbeamercolor{frametitle}{fg=ToplineAccent,bg=white}
+  \setbeamercolor{page number in head/foot}{fg=ToplineAccent,bg=white}
+  \setbeamercolor{topline summary}{fg=black,bg=black!12}
+  \setbeamercolor{topline claim}{fg=ToplineAccent!85!black}
+  \setbeamercolor{topline section title}{fg=ToplineAccent!85!black}
+  \setbeamercolor{topline section subtitle}{fg=black}
+  \setbeamercolor{topline title page title}{fg=ToplineAccent!85!black}
+  \setbeamercolor{topline title page subtitle}{fg=black!65}
+  \setbeamercolor{topline title page details}{fg=black!70}
+  \setbeamerfont{frametitle}{size=\large,series=\mdseries}
+  \setbeamerfont{page number in head/foot}{size=\normalsize,series=\mdseries}
+  \setbeamerfont{topline summary}{size=\normalsize,series=\mdseries}
+  \setbeamerfont{topline claim}{size=\Huge,series=\bfseries}
+  \setbeamerfont{topline section title}{size=\LARGE,series=\bfseries}
+  \setbeamerfont{topline section subtitle}{size=\normalsize,series=\mdseries}
+  \setbeamerfont{topline title page title}{size=\huge,series=\bfseries}
+  \setbeamerfont{topline title page subtitle}{size=\normalsize,series=\mdseries}
+  \setbeamerfont{topline title page details}{size=\normalsize,series=\mdseries}
+
+  \setbeamersize{
+    text margin left=\ToplineTextMargin,
+    text margin right=\ToplineTextMargin
+  }
+
+  \defbeamertemplate*{frametitle}{topline}{%
+    \nointerlineskip
+    \begin{beamercolorbox}[
+      wd=\paperwidth,
+      ht=\ToplineHeaderHeight,
+      dp=\ToplineHeaderDepth,
+      leftskip=\dimexpr\ToplineSideMargin+\ToplineTitleInset\relax,
+      rightskip=\dimexpr\ToplineSideMargin+\ToplineTitleInset\relax
+    ]{frametitle}%
+      \usebeamerfont{frametitle}%
+      \insertframetitle
+      \ifx\insertframesubtitle\@empty\else
+        \quad{\usebeamerfont{framesubtitle}\insertframesubtitle}%
+      \fi
+      \hfill
+      {\usebeamercolor[fg]{page number in head/foot}%
+       \usebeamerfont{page number in head/foot}%
+       \insertframenumber}%
+    \end{beamercolorbox}%
+    \nointerlineskip
+    \begin{beamercolorbox}[
+      wd=\paperwidth,
+      ht=\ToplineRuleWidth,
+      dp=0pt,
+      leftskip=\ToplineSideMargin,
+      rightskip=\ToplineSideMargin
+    ]{frametitle}%
+      {\color{ToplineAccent}%
+       \rule{\dimexpr\paperwidth-2\ToplineSideMargin\relax}{\ToplineRuleWidth}}%
+    \end{beamercolorbox}%
+    \vspace{1.5mm}%
+  }
+
+  % White title page based on Beamer's standard title metadata.  It omits the
+  % page-number overlay deliberately.
+  \defbeamertemplate*{title page}{topline}{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[ToplineAccent!5!white]
+        (current page.south west) rectangle (current page.north east);
+      \coordinate (ToplineTitleRuleWest) at
+        ([xshift=\ToplineSectionRuleMargin,yshift=-.62\paperheight]current page.north west);
+      \coordinate (ToplineTitleRuleEast) at
+        ([xshift=-\ToplineSectionRuleMargin,yshift=-.62\paperheight]current page.north east);
+      \draw[ToplineAccent,line width=\ToplineDividerRuleWidth]
+        (ToplineTitleRuleWest) -- (ToplineTitleRuleEast);
+
+      \ifx\insertsubtitle\@empty\else
+        \node[
+          anchor=north west,
+          align=left,
+          text width=\dimexpr
+            \paperwidth-2\ToplineSectionRuleMargin-2\ToplineSectionTextInset\relax,
+          inner sep=0pt
+        ] at ([xshift=\dimexpr\ToplineSectionRuleMargin+\ToplineSectionTextInset\relax,
+               yshift=-10mm]current page.north west) {%
+          \usebeamerfont{topline title page subtitle}%
+          \insertsubtitle
+        };
+      \fi
+
+      \node[
+        anchor=south west,
+        align=left,
+        text width=\dimexpr
+          \paperwidth-2\ToplineSectionRuleMargin-2\ToplineSectionTextInset\relax,
+        inner sep=0pt
+      ] at ([xshift=\ToplineSectionTextInset,yshift=4mm]ToplineTitleRuleWest) {%
+        \usebeamercolor[fg]{topline title page title}%
+        \usebeamerfont{topline title page title}%
+        \inserttitle
+      };
+
+      \node[
+        anchor=north east,
+        align=left,
+        text width=\dimexpr
+          \paperwidth-2\ToplineSectionRuleMargin-2\ToplineSectionSubtitleInset\relax,
+        inner sep=0pt
+      ] at ([xshift=-\ToplineSectionSubtitleInset,yshift=-4mm]ToplineTitleRuleEast) {%
+        \usebeamerfont{topline title page details}%
+        \ifx\insertauthor\@empty\else
+          \makebox[\linewidth][r]{\insertauthor}\par
+        \fi
+        \ifx\insertinstitute\@empty\else
+          \vspace{1mm}\makebox[\linewidth][r]{\insertinstitute}\par
+        \fi
+        \ifx\insertdate\@empty\else
+          \vspace{1mm}\makebox[\linewidth][r]{\insertdate}\par
+        \fi
+        \ifx\inserttitlegraphic\@empty\else
+          \vspace{2mm}\makebox[\linewidth][r]{\inserttitlegraphic}%
+        \fi
+      };
+    \end{tikzpicture}%
+  }
+}
+
+% Optional summary panel for a normal frame.  Use it at the beginning of a
+% top-aligned frame:
+%   \begin{frame}[t]{Title}
+%     \framesummary{One-sentence takeaway.}
+%     ... body ...
+%   \end{frame}
+\newenvironment{toplinesummary}{%
+  \vspace*{-1.5mm}%
+  \begin{beamercolorbox}[
+    wd=\textwidth,
+    sep=2mm,
+    leftskip=2mm,
+    rightskip=2mm
+  ]{topline summary}%
+    \usebeamerfont{topline summary}%
+}{%
+  \end{beamercolorbox}%
+  \vspace{1mm}%
+}
+
+\newcommand*{\framesummary}[1]{%
+  \begin{toplinesummary}#1\end{toplinesummary}%
+}
+
+% Shared overlay: keep the page number at exactly the same coordinates on all
+% full-page templates.
+\newcommand*{\ToplinePageNumberOverlay}{%
+  \node[
+    anchor=base east,
+    inner sep=0pt,
+    text=ToplineAccent
+  ] at ([xshift=-\dimexpr\ToplineSideMargin+\ToplineTitleInset\relax,
+         yshift=-\ToplineHeaderHeight]current page.north east) {%
+    \usebeamerfont{page number in head/foot}\insertframenumber
+  };%
+}
+
+% Full-page assertion slide.  The pale background follows the current accent
+% colour, while the page number retains the normal header position.
+\newcommand*{\claimframe}[1]{%
+  \begingroup
+    \setbeamercolor{background canvas}{bg=ToplineAccent!14!white}%
+    \begin{frame}[plain]
+      \begin{tikzpicture}[remember picture,overlay]
+        \ToplinePageNumberOverlay
+        \node[
+          anchor=center,
+          align=center,
+          text width=.82\paperwidth,
+          inner sep=0pt
+        ] at (current page.center) {%
+          \usebeamercolor[fg]{topline claim}%
+          \usebeamerfont{topline claim}%
+          #1
+        };
+      \end{tikzpicture}%
+    \end{frame}%
+  \endgroup
+}
+
+% Section divider: a large left-aligned title above a rule placed slightly
+% below the page centre, followed by a smaller black description.
+\newcommand*{\sectionframe}[2]{%
+  \begingroup
+    \setbeamercolor{background canvas}{bg=ToplineAccent!5!white}%
+    \begin{frame}[plain]
+      \begin{tikzpicture}[remember picture,overlay]
+        \ToplinePageNumberOverlay
+        \coordinate (ToplineSectionRuleWest) at
+          ([xshift=\ToplineSectionRuleMargin,yshift=-.58\paperheight]current page.north west);
+        \coordinate (ToplineSectionRuleEast) at
+          ([xshift=-\ToplineSectionRuleMargin,yshift=-.58\paperheight]current page.north east);
+        \draw[ToplineAccent,line width=\ToplineDividerRuleWidth]
+          (ToplineSectionRuleWest) -- (ToplineSectionRuleEast);
+        \node[
+          anchor=south west,
+          align=left,
+          text width=\dimexpr
+            \paperwidth-2\ToplineSectionRuleMargin-2\ToplineSectionTextInset\relax,
+          inner sep=0pt
+        ] at ([xshift=\ToplineSectionTextInset,yshift=4mm]ToplineSectionRuleWest) {%
+          \usebeamercolor[fg]{topline section title}%
+          \usebeamerfont{topline section title}%
+          #1
+        };
+        \node[
+          anchor=north west,
+          align=left,
+          text width=\dimexpr
+            \paperwidth-2\ToplineSectionRuleMargin-2\ToplineSectionSubtitleInset\relax,
+          inner sep=0pt
+        ] at ([xshift=\ToplineSectionSubtitleInset,yshift=-4mm]ToplineSectionRuleWest) {%
+          \usebeamercolor[fg]{topline section subtitle}%
+          \usebeamerfont{topline section subtitle}%
+          #2
+        };
+      \end{tikzpicture}%
+    \end{frame}%
+  \endgroup
+}
+
+% This layout is calibrated for Beamer's 16:9 canvas.  Keep the class option
+% visible in the document instead of silently changing Beamer's geometry after
+% the class has already initialised it.
+\AtBeginDocument{%
+  \dimen@=16\paperheight
+  \dimen2=9\paperwidth
+  \ifdim\dimexpr\dimen@-\dimen2\relax<0.2pt
+    \ifdim\dimexpr\dimen2-\dimen@\relax<0.2pt
+    \else
+      \PackageWarningNoLine{beamer-design-topline}
+        {Use \string\documentclass[aspectratio=169]{beamer} for the intended 16:9 layout}%
+    \fi
+  \else
+    \PackageWarningNoLine{beamer-design-topline}
+      {Use \string\documentclass[aspectratio=169]{beamer} for the intended 16:9 layout}%
+  \fi
+}
+
+\makeatother
+\endinput
