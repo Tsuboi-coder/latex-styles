@@ -34,6 +34,8 @@ LaTeX 文書                各プロジェクト
 ls "/System/Library/Fonts/ヒラギノ明朝 ProN.ttc" \
    "/System/Library/Fonts/ヒラギノ丸ゴ ProN W4.ttc" \
    "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc" \
+   "/System/Library/Fonts/ヒラギノ角ゴシック W7.ttc" \
+   "/System/Library/Fonts/ヒラギノ角ゴシック W8.ttc" \
    "/System/Library/Fonts/HelveticaNeue.ttc" \
    "/System/Library/Fonts/Supplemental/Times New Roman.ttf" \
    "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf" \
@@ -41,10 +43,10 @@ ls "/System/Library/Fonts/ヒラギノ明朝 ProN.ttc" \
    "/System/Library/Fonts/Supplemental/Times New Roman Bold Italic.ttf"
 ```
 
-8ファイルすべてが表示されることを確認してください。macOS のバージョンによって配置や名前が変わる可能性があるため、ファイル名は推測せず、実際の `/System/Library/Fonts` を確認します。
+10ファイルすべてが表示されることを確認してください。macOS のバージョンによって配置や名前が変わる可能性があるため、ファイル名は推測せず、実際の `/System/Library/Fonts` を確認します。
 
 > [!IMPORTANT]
-> 現在の設定が参照する角ゴシックは `ヒラギノ角ゴシック W6.ttc` です。`ヒラギノ角ゴシック ProN W6.ttc` ではありません。
+> 設定が参照する角ゴシックは `ヒラギノ角ゴシック W6.ttc`、`W7.ttc`、`W8.ttc` です。`ヒラギノ角ゴシック ProN W6.ttc` ではありません。
 
 ### 2. Docker Desktop にディレクトリを共有する
 
@@ -67,6 +69,8 @@ docker run --rm \
   ls "/host-fonts/system/ヒラギノ明朝 ProN.ttc" \
      "/host-fonts/system/ヒラギノ丸ゴ ProN W4.ttc" \
      "/host-fonts/system/ヒラギノ角ゴシック W6.ttc" \
+     "/host-fonts/system/ヒラギノ角ゴシック W7.ttc" \
+     "/host-fonts/system/ヒラギノ角ゴシック W8.ttc" \
      "/host-fonts/system/HelveticaNeue.ttc" \
      "/host-fonts/system/Supplemental/Times New Roman.ttf" \
      "/host-fonts/system/Supplemental/Times New Roman Bold.ttf" \

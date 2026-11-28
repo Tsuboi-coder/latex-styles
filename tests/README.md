@@ -24,3 +24,5 @@ tests/
 
 - `hiragino_beamer.tex`: `hiragino-slides` の日本語・欧文フォントと数式
 - `topline_beamer.tex`: `beamer-design-topline` の16:9レイアウト、ヘッダー、ページ番号、色変更
+- `dresden_cleaned.tex`: `dresden-cleaned` のsection単一ヘッダー帯、ヒラギノ、ナビゲーション非表示、分数形式ページ番号
+- `madrid_cleaned.tex`: `madrid-cleaned` の16:9、目次、ヒラギノ各書体、Helvetica Neue、簡素なフッター

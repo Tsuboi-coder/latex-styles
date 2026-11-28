@@ -45,6 +45,8 @@ latex-styles/
 | `hiragino-slides` | Beamer のヒラギノプリセット | 必要 |
 | `beamer-design-ff-aug` | Frankfurt ベースの Beamer デザイン | 必要 |
 | `beamer-design-topline` | 左上見出し・右上ページ番号・アクセント線を持つ16:9 Beamer デザイン | 不要 |
+| `dresden-cleaned` | Dresden のナビゲーションを上部1本帯と右下ページ番号だけに整理したデザイン | 必要 |
+| `madrid-cleaned` | Madrid をベースに、ヒラギノ書体とページ番号だけのフッターを適用 | 必要 |
 | `marp-beamer-design-flow` | Marp と寸法を揃えた Beamer デザイン | 任意（フォールバックあり） |
 
 `teststyle.sty` は数式・化学式の共有 TEXMF 読み込みを確認するテスト用パッケージです。
@@ -85,6 +87,24 @@ export LATEX_STYLES_ROOT="$HOME/Documents/Repository/latex-styles/texmf"
 ```
 
 文書内で色を切り替える場合は `\settoplinecolor{red}` を使います。
+
+`Dresden`を簡素化し、現在のsectionだけを上部の1本帯へ表示する場合は `dresden-cleaned` を読み込みます。フッター帯はなく、右下に現在ページ数と総ページ数だけを表示します。日本語・欧文フォントには `hiragino-slides` の設定が自動的に適用されます。
+
+```tex
+\documentclass[aspectratio=169]{beamer}
+\usepackage{dresden-cleaned}
+```
+
+`Madrid`をベースに、フッターを右下の分数形式ページ番号だけにする場合は `madrid-cleaned` を使います。本文の左右余白は6 mm、見出し背景は透明、見出し文字はMadridの基調色です。本文はヒラギノ丸ゴW4、`\textsf{...}` は角ゴシックW6、見出しはHiragino Sans W7、タイトルはHiragino Sans W8です。欧文はHelvetica Neueへ統一されます。プリアンブルで標準メタデータを指定し、フレーム外で `\maketitle` を実行すると、タイトルページはページ番号と総ページ数から除外されます。
+
+タイトル背景は既定でカレントディレクトリの `background.png` を使用します。別の場所に置く場合は `\MadridCleanedTitleBackground{画像パス}` で指定できます。Madridの基調色を全面に使う中央ステートメントページは `\MadridCleanedStatement{主張}` で挿入できます。
+
+表紙タイトルはヒラギノ明朝W6です。タイトル中の一部を相対的に大きくする場合は、`\title{\MadridCleanedTitleEmphasis{LLM}という\MadridCleanedTitleEmphasis{謎}に挑め}` のように指定します。
+
+```tex
+\documentclass[aspectratio=169]{beamer}
+\usepackage{madrid-cleaned}
+```
 
 タイトルページではBeamer標準のメタデータと `\maketitle` を使います。背景はセクション扉と同じ淡いアクセント色で、サブタイトルは指定した場合だけページ上部に表示されます。著者・所属・日付は線の下へ右揃えで配置され、タイトルページにはページ番号を表示しません。
 

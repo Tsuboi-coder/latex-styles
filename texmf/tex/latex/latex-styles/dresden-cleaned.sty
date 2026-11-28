@@ -1,0 +1,65 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dresden-cleaned}[2026/11/19 Clean single-bar variant of the Dresden Beamer theme]
+
+\RequirePackage{iftex}
+\ifLuaTeX\else
+  \PackageError{dresden-cleaned}
+    {Compile with LuaLaTeX}
+    {This package uses the Hiragino font preset from hiragino-slides.}%
+\fi
+
+\makeatletter
+\@ifclassloaded{beamer}{}{%
+  \PackageError{dresden-cleaned}
+    {This package requires the beamer class}
+    {Load it from a document whose class is beamer.}%
+}
+
+% Load Dresden first, then replace its busy miniframe navigation and footline.
+\usetheme{Dresden}
+\RequirePackage{hiragino-slides}
+
+\mode<presentation>{
+  \setbeamertemplate{navigation symbols}{}
+
+  \setbeamercolor{dresden cleaned headline}{
+    use=structure,
+    fg=white,
+    bg=structure.fg
+  }
+  \setbeamerfont{dresden cleaned headline}{size=\scriptsize,series=\mdseries}
+
+  % Show only the current section, without Dresden's miniframe circles.
+  \setbeamertemplate{headline}{%
+    \leavevmode
+    \begin{beamercolorbox}[
+      wd=\paperwidth,
+      ht=3.2ex,
+      dp=1.7ex,
+      leftskip=1em,
+      rightskip=1em
+    ]{dresden cleaned headline}%
+      \usebeamerfont{dresden cleaned headline}%
+      \insertsectionhead
+    \end{beamercolorbox}%
+  }
+
+  \setbeamercolor{page number in head/foot}{fg=black!65,bg=white}
+  \setbeamerfont{page number in head/foot}{size=\scriptsize,series=\mdseries}
+
+  % No footer band or metadata: retain only a compact fractional page number.
+  \setbeamertemplate{footline}{%
+    \leavevmode
+    \hbox to\paperwidth{%
+      \hfill
+      \usebeamercolor[fg]{page number in head/foot}%
+      \usebeamerfont{page number in head/foot}%
+      \insertframenumber/\inserttotalframenumber
+      \kern1em
+    }%
+    \vskip0.6ex
+  }
+}
+
+\makeatother
+\endinput

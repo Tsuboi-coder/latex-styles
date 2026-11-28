@@ -1,0 +1,227 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{madrid-cleaned}[2026/11/19 Madrid with Hiragino typography and a clean footline]
+
+\RequirePackage{iftex}
+\ifLuaTeX\else
+  \PackageError{madrid-cleaned}
+    {Compile with LuaLaTeX}
+    {This package uses luatexja-fontspec and macOS Hiragino fonts.}%
+\fi
+
+\RequirePackage{luatexja-fontspec}
+\RequirePackage{tikz}
+
+\makeatletter
+\@ifclassloaded{beamer}{}{%
+  \PackageError{madrid-cleaned}
+    {This package requires the beamer class}
+    {Load it from a document whose class is beamer.}%
+}
+
+\usetheme{Madrid}
+
+\providecommand{\HiraginoFontPath}{/host-fonts/system/}
+
+% ---------------------------------------------------------------------------
+% Fonts
+% ---------------------------------------------------------------------------
+% Japanese body: HiraMaru W4.  Bold body text uses the available Kaku W6.
+\setsansjfont[
+  Path=\HiraginoFontPath,
+  BoldFont={ヒラギノ角ゴシック W6.ttc}
+]{ヒラギノ丸ゴ ProN W4.ttc}
+\renewcommand{\kanjifamilydefault}{\gtdefault}
+
+% All Latin text uses Helvetica Neue, including its real bold/italic faces.
+\setsansfont[
+  Path=\HiraginoFontPath,
+  FontIndex=0,
+  BoldFont={HelveticaNeue.ttc},
+  BoldFeatures={FontIndex=1},
+  ItalicFont={HelveticaNeue.ttc},
+  ItalicFeatures={FontIndex=2},
+  BoldItalicFont={HelveticaNeue.ttc},
+  BoldItalicFeatures={FontIndex=3}
+]{HelveticaNeue.ttc}
+
+\newfontfamily\MadridCleanedLatinRegular[
+  Path=\HiraginoFontPath,
+  FontIndex=0
+]{HelveticaNeue.ttc}
+\newfontfamily\MadridCleanedLatinBold[
+  Path=\HiraginoFontPath,
+  FontIndex=1
+]{HelveticaNeue.ttc}
+
+\newjfontfamily\MadridCleanedKakuWSix[
+  Path=\HiraginoFontPath
+]{ヒラギノ角ゴシック W6.ttc}
+
+\newjfontfamily\MadridCleanedKakuWSeven[
+  Path=\HiraginoFontPath
+]{ヒラギノ角ゴシック W7.ttc}
+\newjfontfamily\MadridCleanedKakuWEight[
+  Path=\HiraginoFontPath
+]{ヒラギノ角ゴシック W8.ttc}
+\newjfontfamily\MadridCleanedMinchoWSix[
+  Path=\HiraginoFontPath,
+  FontIndex=2
+]{ヒラギノ明朝 ProN.ttc}
+\newfontfamily\MadridCleanedMinchoLatinWSix[
+  Path=\HiraginoFontPath,
+  FontIndex=2
+]{ヒラギノ明朝 ProN.ttc}
+
+\newcommand{\MadridCleanedTextsfFace}{\MadridCleanedLatinRegular\MadridCleanedKakuWSix}
+\newcommand{\MadridCleanedHeadingFace}{\MadridCleanedLatinBold\MadridCleanedKakuWSeven}
+\newcommand{\MadridCleanedTitleFace}{\MadridCleanedLatinBold\MadridCleanedKakuWEight}
+\newcommand{\MadridCleanedCoverTitleFace}{\MadridCleanedMinchoLatinWSix\MadridCleanedMinchoWSix}
+\newcommand{\MadridCleanedTitleEmphasis}[1]{{\fontsize{30}{34}\selectfont #1}}
+
+% The title artwork can be replaced from the document preamble when needed.
+\newcommand{\MadridCleanedTitleBackgroundFile}{background.png}
+\newcommand{\MadridCleanedTitleBackground}[1]{%
+  \renewcommand{\MadridCleanedTitleBackgroundFile}{#1}%
+}
+
+% LaTeX changes Latin and Japanese families independently, so make textsf
+% select both Helvetica Neue and HiraKaku W6 explicitly.
+\DeclareTextFontCommand{\textsf}{\MadridCleanedTextsfFace}
+\usefonttheme[onlymath]{serif}
+
+\mode<presentation>{
+  % Retain Madrid's headline exactly as supplied by the theme.
+  \setbeamertemplate{navigation symbols}{}
+  \setbeamersize{text margin left=10mm,text margin right=10mm}
+
+  \setbeamercolor{frametitle}{use=structure,fg=structure.fg,bg=}
+  \setbeamerfont{frametitle}{family=\MadridCleanedHeadingFace,series=\mdseries}
+  \setbeamerfont{framesubtitle}{family=\MadridCleanedHeadingFace,series=\mdseries}
+  \setbeamerfont{title}{family=\MadridCleanedTitleFace,series=\mdseries}
+  \setbeamerfont{subtitle}{family=\MadridCleanedHeadingFace,series=\mdseries}
+
+  \setbeamercolor{title}{fg=white}
+  \setbeamercolor{subtitle}{fg=white}
+  \setbeamercolor{author}{fg=white}
+  \setbeamercolor{institute}{fg=white}
+  \setbeamercolor{date}{fg=white}
+
+  % Image-backed title page.  Its text column stays in the quiet left-hand
+  % region of the supplied artwork and deliberately avoids the right graphic.
+  \defbeamertemplate*{title page}{madrid cleaned}{%
+    \vbox to\paperheight{%
+      \vskip17mm%
+      \hskip-3mm%
+      \begin{minipage}[t]{0.56\paperwidth}
+        \raggedright
+        {\usebeamercolor[fg]{title}\MadridCleanedCoverTitleFace
+         \fontsize{22}{28}\selectfont
+         \inserttitle\par}
+        \vskip4mm
+        {\usebeamercolor[fg]{subtitle}\usebeamerfont{subtitle}\Large
+         \insertsubtitle\par}
+        \vskip5mm
+        \begin{tikzpicture}
+          \draw[white,line width=0.45pt] (-2mm,0) -- (0.54\paperwidth,0);
+        \end{tikzpicture}\par
+        \vskip4mm
+        {\usebeamercolor[fg]{author}\normalsize\insertauthor\par}
+        \vskip1.5mm
+        {\usebeamercolor[fg]{institute}\normalsize\insertinstitute\par}
+        \vskip1.5mm
+        {\usebeamercolor[fg]{date}\normalsize\insertdate\par}
+      \end{minipage}%
+      \vfil
+    }%
+  }
+
+  % Transparent frame title aligned with the same 6 mm page margins as the
+  % body.  The small top skip places it slightly below Madrid's default.
+  \defbeamertemplate*{frametitle}{madrid cleaned}{%
+    \begin{beamercolorbox}[
+      wd=\paperwidth,
+      leftskip=10mm,
+      rightskip=10mm
+    ]{frametitle}%
+      \vskip3mm%
+      \usebeamerfont{frametitle}%
+      \strut\insertframetitle\strut\par
+      \ifx\insertframesubtitle\@empty\else
+        {\usebeamerfont{framesubtitle}%
+         \usebeamercolor[fg]{framesubtitle}%
+         \strut\insertframesubtitle\strut\par}%
+      \fi
+      \vskip1mm%
+    \end{beamercolorbox}%
+  }
+
+  \setbeamercolor{page number in head/foot}{fg=black!65,bg=white}
+  \setbeamerfont{page number in head/foot}{
+    family=\MadridCleanedLatinRegular,
+    size=\scriptsize,
+    series=\mdseries
+  }
+  \setbeamertemplate{footline}{%
+    \leavevmode
+    \hbox to\paperwidth{%
+      \hfill
+      \usebeamercolor[fg]{page number in head/foot}%
+      \usebeamerfont{page number in head/foot}%
+      \insertframenumber/\inserttotalframenumber
+      \kern1em
+    }%
+    \vskip2mm
+  }
+}
+
+% Full-page statement slide using Madrid's current structure colour.  The
+% ordinary fraction-style page number remains in its usual position.
+\newcommand{\MadridCleanedStatement}[1]{%
+  \begingroup
+    \setbeamercolor{background canvas}{use=structure,bg=structure.fg}%
+    \setbeamercolor{page number in head/foot}{fg=white,bg=}%
+    \setbeamertemplate{headline}{}%
+    \begin{frame}
+      \centering
+      \vfill
+      {\MadridCleanedTitleFace\Huge\color{white}#1\par}
+      \vfill
+    \end{frame}%
+  \endgroup
+}
+
+% Outside a frame, \maketitle creates an unnumbered plain title page.  Calling
+% \titlepage manually inside a frame remains available for advanced layouts.
+\renewcommand{\maketitle}{%
+  \ifbeamer@inframe
+    \titlepage
+  \else
+    \begingroup
+      \usebackgroundtemplate{%
+        \includegraphics[width=\paperwidth,height=\paperheight]{%
+          \MadridCleanedTitleBackgroundFile}%
+      }%
+      \begin{frame}[plain,noframenumbering]
+        \titlepage
+      \end{frame}%
+    \endgroup
+  \fi
+}
+
+\AtBeginDocument{%
+  \dimen@=16\paperheight
+  \dimen2=9\paperwidth
+  \ifdim\dimexpr\dimen@-\dimen2\relax<0.2pt
+    \ifdim\dimexpr\dimen2-\dimen@\relax<0.2pt
+    \else
+      \PackageWarningNoLine{madrid-cleaned}
+        {Use \string\documentclass[aspectratio=169]{beamer} for the intended 16:9 layout}%
+    \fi
+  \else
+    \PackageWarningNoLine{madrid-cleaned}
+      {Use \string\documentclass[aspectratio=169]{beamer} for the intended 16:9 layout}%
+  \fi
+}
+
+\makeatother
+\endinput
