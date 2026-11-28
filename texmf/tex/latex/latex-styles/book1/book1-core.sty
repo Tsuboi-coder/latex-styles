@@ -525,22 +525,49 @@
 % Theorem environments
 % ============================================================
 
-\newtheoremstyle{mystyle}
-  {}{}{}{}{\sffamily}{}{ }
-  {\textbf{\thmnote{#3}}\bookoneTheoremNoteGap}
-\theoremstyle{mystyle}
-\newtheorem{rules}{\bookoneLabelRule}[\bookoneCounterParent]
+\tcbset{
+  bookone theorem/.style={
+    enhanced jigsaw,
+    unbreakable,
+    colback=white,
+    coltitle=white,
+    fonttitle=\sffamily\bfseries,
+    no shadow
+  },
+  pagebreak/.is choice,
+  pagebreak/true/.style={breakable},
+  pagebreak/false/.style={unbreakable},
+  pagebreak/True/.style={breakable},
+  pagebreak/False/.style={unbreakable},
+  pagebreak/.default=true
+}
 
-\newtheoremstyle{mystyle2}
-  {}{}{}{}{\sffamily}{}{ }
-  {\thmname{#1}\bookoneTheoremNameGap\thmnumber{#2}.\ \textnormal{\textrm{(\thmnote{#3})}} }
-\theoremstyle{mystyle2}
-\newtheorem{question}{\bookoneLabelQuestion}[\bookoneCounterParent]
-\newtheorem{theorem}{\bookoneLabelTheorem}[\bookoneCounterParent]
+% Preserve amsthm-compatible calls with and without an optional heading.
+% The actual boxes and counters are supplied by tcolorbox's theorem library.
+\newtcbtheorem[number within=\bookoneCounterParent]{bookonerules}{\bookoneLabelRule}{
+  bookone theorem
+}{bookone-rule}
+\NewDocumentEnvironment{rules}{o O{}}
+  {\IfNoValueTF{#1}{\begin{bookonerules}[#2]{}{}}{\begin{bookonerules}[#2]{#1}{}}}
+  {\end{bookonerules}}
+
+\newtcbtheorem[number within=\bookoneCounterParent]{bookonequestion}{\bookoneLabelQuestion}{
+  bookone theorem
+}{bookone-question}
+\NewDocumentEnvironment{question}{o O{}}
+  {\IfNoValueTF{#1}{\begin{bookonequestion}[#2]{}{}}{\begin{bookonequestion}[#2]{#1}{}}}
+  {\end{bookonequestion}}
+
+\newtcbtheorem[number within=\bookoneCounterParent]{bookonetheorem}{\bookoneLabelTheorem}{
+  bookone theorem
+}{bookone-theorem}
+\NewDocumentEnvironment{theorem}{o O{}}
+  {\IfNoValueTF{#1}{\begin{bookonetheorem}[#2]{}{}}{\begin{bookonetheorem}[#2]{#1}{}}}
+  {\end{bookonetheorem}}
 
 \newtheoremstyle{mystyle3}
   {}{}{}{}{\sffamily}{}{ }
-  {(\thmname{#1})\,}
+  {\thmname{#1}\,}
 \theoremstyle{mystyle3}
 \newtheorem{kaihou}{\bookoneLabelSolutionMethod}[\bookoneCounterParent]
 \newtheorem{kaitou}{\bookoneLabelSolution}[\bookoneCounterParent]
@@ -549,7 +576,12 @@
   {}{}{}{}{\sffamily}{}{ }
   {\thmname{#1}\bookoneTheoremNameGap\thmnumber{#2}.\,\textnormal{\textrm{(\thmnote{#3})}}\,}
 \theoremstyle{mystyle4}
-\newtheorem{definition}{\bookoneLabelDefinition}[\bookoneCounterParent]
+\newtcbtheorem[number within=\bookoneCounterParent]{bookonedefinition}{\bookoneLabelDefinition}{
+  bookone theorem
+}{bookone-definition}
+\NewDocumentEnvironment{definition}{o O{}}
+  {\IfNoValueTF{#1}{\begin{bookonedefinition}[#2]{}{}}{\begin{bookonedefinition}[#2]{#1}{}}}
+  {\end{bookonedefinition}}
 \newtheorem{reference}{\bookoneLabelReference}[\bookoneCounterParent]
 
 \newtheoremstyle{mystyle5}
@@ -571,9 +603,27 @@
 \theoremstyle{mystyle7}
 \newtheorem{Konkyo}{\bookoneLabelJustification}[\bookoneCounterParent]
 \newtheorem{Dougubako}{\bookoneLabelToolbox}[\bookoneCounterParent]
-\newtheorem{Gutairei}{\bookoneLabelExample}[\bookoneCounterParent]
-\newtheorem{Reidai}{\bookoneLabelWorkedExample}[\bookoneCounterParent]
-\newtheorem{Jishuumondai}{\bookoneLabelExercise}[\bookoneCounterParent]
+
+\newtcbtheorem[number within=\bookoneCounterParent]{bookoneGutairei}{\bookoneLabelExample}{
+  bookone theorem
+}{bookone-example}
+\NewDocumentEnvironment{Gutairei}{o O{}}
+  {\IfNoValueTF{#1}{\begin{bookoneGutairei}[#2]{}{}}{\begin{bookoneGutairei}[#2]{#1}{}}}
+  {\end{bookoneGutairei}}
+
+\newtcbtheorem[number within=\bookoneCounterParent]{bookoneReidai}{\bookoneLabelWorkedExample}{
+  bookone theorem
+}{bookone-worked-example}
+\NewDocumentEnvironment{Reidai}{o O{}}
+  {\IfNoValueTF{#1}{\begin{bookoneReidai}[#2]{}{}}{\begin{bookoneReidai}[#2]{#1}{}}}
+  {\end{bookoneReidai}}
+
+\newtcbtheorem[number within=\bookoneCounterParent]{bookoneJishuumondai}{\bookoneLabelExercise}{
+  bookone theorem
+}{bookone-exercise}
+\NewDocumentEnvironment{Jishuumondai}{o O{}}
+  {\IfNoValueTF{#1}{\begin{bookoneJishuumondai}[#2]{}{}}{\begin{bookoneJishuumondai}[#2]{#1}{}}}
+  {\end{bookoneJishuumondai}}
 
 \newenvironment{hutoji}{\sffamily}{}
 \newcommand{\head}[1]{%

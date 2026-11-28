@@ -1,5 +1,6 @@
-\documentclass{ltjsarticle}
+\documentclass[11pt,a4paper,openright]{ltjsbook}
 
+\usepackage[language=japanese]{book1}
 \usepackage{hiragino-base}
 
 \begin{document}
@@ -15,5 +16,82 @@
 Normal English text.
 
 \textsf{This English text should be Helvetica Neue.}
+
+\section{定理環境がしっかり反映されているか}
+
+\begin{theorem}[見出し]
+  日本語の定理見出しと広幅余白を確認します。
+\end{theorem}
+
+\begin{theorem}[ページ切り替わりがどう見えるか][pagebreak=true]
+  重水素原子の線スペクトルは、よりエネルギーの低い状態への電子の遷移に伴って生じる。測定で得られたスペクトルのデータより、主量子数$n$と波数$\tilde{\nu}$との対応関係は、次の表でまとめられる{\footnote{重水素原子に対して、スペクトルの各波数に対応する主量子数$n$を明らかにするには、式(\ref{apc9-eq:水素原子のスペクトル線})において$\tilde{R}_{\ce{D}}$としたうえで、$n_{1}=2$などと固定してから$n_{2}$を調べる必要がある。したがって、主量子数$n$を確定させるためには、少なくとも$\tilde{R}_{\ce{D}}$の値が$\tilde{R}_{\ce{H}}$に近いということが前提となっていなければならない。}}。
+    \begin{center}
+        \begin{tabular}{crr} \hline
+        $n$ & \multicolumn{1}{c}{$1/n^{2}$} & \multicolumn{1}{c}{$\tilde{\nu}/\si{cm^{-1}}$} \\ \hline
+        3 & 0.11 & 15238 \\
+        4 & 0.063 & 20571 \\
+        5 & 0.040 & 23039 \\
+        6 & 0.028 & 24380 \\ \hline           
+        \end{tabular}
+    \end{center}
+    この関係を基に、$1/n^{2}$に対して$\tilde{\nu}$をプロットして回帰直線を作成すると、その傾きは$-\SI{109703}{cm^{-1}}$、切片は$\SI{27427}{cm^{-1}}$となった。
+    \begin{enumerate}
+        \item 遷移後の状態のイオン化エネルギーは\questionframe{ア}である。
+        \item この実験結果より、重水素原子のリュードベリ定数は\questionframe{イ}であることが導かれる。
+        \item 基底状態のイオン化エネルギーは\questionframe{ウ}である。
+        \item この実験結果より、重水素原子の質量は\questionframe{エ}であることが導かれる。
+    \end{enumerate}
+    \begin{kaihou}
+        　
+        \begin{enumerate}
+            \item 遷移後の状態のイオン化エネルギー$E_{\textrm{ion}}$は、回帰直線の切片から求める。
+            \item 重水素原子のリュードベリ定数は、回帰直線の傾き$\tilde{R}_{\ce{D}}$から求める。
+            \item 基底状態のイオン化エネルギー$I$は、式(\ref{apc9-eq:イオン化エネルギー})において$\tilde{R}_{\ce{H}}$の代わりに$\tilde{R}_{\ce{D}}$として求める。
+            \item 電子と重水素核の換算質量$\mu$を用いて$\tilde{R}_{\ce{D}}$を表す。なお、重水素核の質量は電子の質量よりも十分大きい$\paren{m_{\ce{D}}\gg m_{\ce{e}}}$ので、重水素核の質量を重水素原子の質量とみなしてよい。
+        \end{enumerate}
+    \end{kaihou}
+    \begin{kaitou}
+        　
+        \begin{enumerate}
+            \item 作成した回帰直線の切片が$E_{\textrm{ion}}/hc$であることより、求めるイオン化エネルギー$E_{\textrm{ion}}$は
+            \begin{equation}
+                \begin{aligned}
+                    E_{\textrm{ion}} &= hc\times\paren{\SI{27427}{cm^{-1}}} \\
+                    &=\paren{\SI{6.62607e-34}{J.s}}\times\paren{\SI{2.997945e10}{cm.s^{-1}}}\times\paren{\SI{27427}{cm^{-1}}} \\
+                    &=6.62607\times2.997945\times27427\times10^{-24}\spacesi{J}=\mathanswerframeA{ア}{\SI{5.4483e-19}{J}}
+                \end{aligned}
+            \end{equation}
+            \item 作成した回帰直線の傾きより、重水素原子のリュードベリ定数は\answerframeAm{イ}{$\SI{109703}{cm^{-1}}$}である。
+            \item 式(\ref{apc9-eq:イオン化エネルギー})において$\tilde{R}_{\ce{H}}$の代わりに$\tilde{R}_{\ce{D}}$とすると、求めるイオン化エネルギー$I$は
+            \begin{equation}
+                \begin{aligned}
+                    I &= hc\tilde{R}_{\ce{D}} \\
+                    &=\paren{\SI{6.62607e-34}{J.s}}\times\paren{\SI{2.997945e10}{cm.s^{-1}}}\times\paren{\SI{109703}{cm^{-1}}} \\
+                    &=6.62607\times2.997945\times109703\times10^{-24}\spacesi{J}=\mathanswerframeA{ウ}{\SI{2.1792e-18}{J}}
+                \end{aligned}
+            \end{equation}
+            \item 重水素核の質量は電子の質量よりも十分大きい$\paren{m_{\ce{D}}\gg m_{\ce{e}}}$ので、重水素\uline{原子}の質量は重水素\uline{核}の質量に等しいと考えてよい。重水素原子のリュードベリ定数$\tilde{R}_{\ce{D}}$は、電子と重水素核の換算質量$\mu$を用いて
+            \begin{equation}
+                \tilde{R}_{\ce{D}}=\dfrac{\mu}{m_{\ce{e}}}\times\tilde{R}_{{\infty}}
+            \end{equation}
+            と表される。ここで、$\tilde{R}_{\ce{D}}=\SI{109703}{cm^{-1}}$,\,$m_{\ce{e}}=\SI{9.10938e-31}{kg}$,\,$\tilde{R}_{\infty}=\SI{109737}{cm^{-1}}$より、換算質量$\mu$は
+            \begin{equation}
+                    \mu = \dfrac{\tilde{R}_{\ce{D}}\times m_{\ce{e}}}{\tilde{R}_{\infty}} = \dfrac{\paren{\SI{109703}{cm^{-1}}}\times\paren{\SI{9.10938e-31}{kg}}}{\SI{109737}{cm^{-1}}}=\SI{9.10656e-31}{kg}
+            \end{equation}
+            となる。よって、換算質量$\mu$の定義において
+            \begin{equation}
+                \mu=\dfrac{m_{\ce{e}}m_{\ce{D}}}{m_{\ce{e}}+m_{\ce{D}}}\emspace \therefore \emspace m_{\ce{D}}=\dfrac{m_{\ce{e}}\mu}{m_{\ce{e}}-\mu}
+            \end{equation}
+            であることより、求める質量$m_{\ce{D}}$は
+            \begin{equation}
+                \begin{aligned}
+                    m_{\ce{D}} &= \dfrac{m_{\ce{e}}\mu}{m_{\ce{e}}-\mu} \\
+                    &=\dfrac{\paren{\SI{9.10938e-31}{kg}}\times\paren{\SI{9.10656e-31}{kg}}}{\paren{\SI{9.10938e-31}{kg}}-\paren{\SI{9.10656e-31}{kg}}} \\
+                    &=\dfrac{9.10938\times9.10656}{9.10938-9.10656}\times10^{-31}\spacesi{kg}=\mathanswerframeA{エ}{\SI{2.94167e-27}{kg}}
+                \end{aligned}
+            \end{equation}
+        \end{enumerate}
+    \end{kaitou}
+\end{theorem}
 
 \end{document}
