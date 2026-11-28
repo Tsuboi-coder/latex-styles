@@ -542,6 +542,18 @@
   pagebreak/.default=true
 }
 
+% Unnumbered general-purpose box with the same appearance and page-break
+% options as the theorem boxes.
+\newtcolorbox{bookonecontentbox}[1][]{
+  bookone theorem,
+  #1
+}
+\NewDocumentEnvironment{contentbox}{o O{}}
+  {\IfNoValueTF{#1}
+    {\begin{bookonecontentbox}[notitle,#2]}
+    {\ifstrempty{#1}{\begin{bookonecontentbox}[notitle,#2]}{\begin{bookonecontentbox}[title={#1},#2]}}}
+  {\end{bookonecontentbox}}
+
 % Preserve amsthm-compatible calls with and without an optional heading.
 % The actual boxes and counters are supplied by tcolorbox's theorem library.
 \newtcbtheorem[number within=\bookoneCounterParent]{bookonerules}{\bookoneLabelRule}{
@@ -565,12 +577,37 @@
   {\IfNoValueTF{#1}{\begin{bookonetheorem}[#2]{}{}}{\begin{bookonetheorem}[#2]{#1}{}}}
   {\end{bookonetheorem}}
 
+\newtcbtheorem[number within=\bookoneCounterParent]{bookoneproposition}{\bookoneLabelProposition}{
+  bookone theorem
+}{bookone-proposition}
+\NewDocumentEnvironment{proposition}{o O{}}
+  {\IfNoValueTF{#1}{\begin{bookoneproposition}[#2]{}{}}{\begin{bookoneproposition}[#2]{#1}{}}}
+  {\end{bookoneproposition}}
+
+\newtcbtheorem[number within=\bookoneCounterParent]{bookonelemma}{\bookoneLabelLemma}{
+  bookone theorem
+}{bookone-lemma}
+\NewDocumentEnvironment{lemma}{o O{}}
+  {\IfNoValueTF{#1}{\begin{bookonelemma}[#2]{}{}}{\begin{bookonelemma}[#2]{#1}{}}}
+  {\end{bookonelemma}}
+
+\newtcbtheorem[number within=\bookoneCounterParent]{bookonecorollary}{\bookoneLabelCorollary}{
+  bookone theorem
+}{bookone-corollary}
+\NewDocumentEnvironment{corollary}{o O{}}
+  {\IfNoValueTF{#1}{\begin{bookonecorollary}[#2]{}{}}{\begin{bookonecorollary}[#2]{#1}{}}}
+  {\end{bookonecorollary}}
+
 \newtheoremstyle{mystyle3}
   {}{}{}{}{\sffamily}{}{ }
-  {\thmname{#1}\,}
+  {\thmname{#1}\ }
 \theoremstyle{mystyle3}
 \newtheorem{kaihou}{\bookoneLabelSolutionMethod}[\bookoneCounterParent]
 \newtheorem{kaitou}{\bookoneLabelSolution}[\bookoneCounterParent]
+\newtheorem*{bookoneproof}{\bookoneLabelProof}
+\RenewDocumentEnvironment{proof}{}
+  {\begin{bookoneproof}}
+  {\end{bookoneproof}}
 
 \newtheoremstyle{mystyle4}
   {}{}{}{}{\sffamily}{}{ }

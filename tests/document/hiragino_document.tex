@@ -94,4 +94,36 @@ Normal English text.
     \end{kaitou}
 \end{theorem}
 
+\begin{contentbox}
+見出しも番号もないボックスです。
+\end{contentbox}
+
+\begin{contentbox}[][pagebreak=true]
+複数ページにわたる内容を記述します。
+\end{contentbox}
+
+\begin{contentbox}[長い解説][pagebreak=true]
+複数ページにわたる内容を記述します。
+\end{contentbox}
+
+\begin{proposition}[三角不等式]
+任意の実数 \(x,y\) に対して
+\[
+  |x+y|\leq |x|+|y|
+\]
+が成り立つ。
+\end{proposition}
+
+\begin{lemma}
+補題の本文です。
+\end{lemma}
+
+\begin{corollary}[直接の帰結][pagebreak=true]
+系の本文です。この環境は必要ならページをまたげます。
+\end{corollary}
+
+\begin{proof}
+命題の証明をここに記述します。
+\end{proof}
+
 \end{document}
