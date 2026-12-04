@@ -525,8 +525,10 @@
 % Theorem environments
 % ============================================================
 
+% General-purpose unnumbered box. Unlike the theorem environments below,
+% contentbox intentionally remains a tcolorbox.
 \tcbset{
-  bookone theorem/.style={
+  bookone contentbox/.style={
     enhanced jigsaw,
     unbreakable,
     colback=white,
@@ -541,11 +543,8 @@
   pagebreak/False/.style={unbreakable},
   pagebreak/.default=true
 }
-
-% Unnumbered general-purpose box with the same appearance and page-break
-% options as the theorem boxes.
 \newtcolorbox{bookonecontentbox}[1][]{
-  bookone theorem,
+  bookone contentbox,
   #1
 }
 \NewDocumentEnvironment{contentbox}{o O{}}
@@ -554,49 +553,21 @@
     {\ifstrempty{#1}{\begin{bookonecontentbox}[notitle,#2]}{\begin{bookonecontentbox}[title={#1},#2]}}}
   {\end{bookonecontentbox}}
 
-% Preserve amsthm-compatible calls with and without an optional heading.
-% The actual boxes and counters are supplied by tcolorbox's theorem library.
-\newtcbtheorem[number within=\bookoneCounterParent]{bookonerules}{\bookoneLabelRule}{
-  bookone theorem
-}{bookone-rule}
-\NewDocumentEnvironment{rules}{o O{}}
-  {\IfNoValueTF{#1}{\begin{bookonerules}[#2]{}{}}{\begin{bookonerules}[#2]{#1}{}}}
-  {\end{bookonerules}}
+\newtheoremstyle{mystyle}
+  {}{}{}{}{\sffamily}{}{ }
+  {\textbf{\thmnote{#3}}\bookoneTheoremNoteGap}
+\theoremstyle{mystyle}
+\newtheorem{rules}{\bookoneLabelRule}[\bookoneCounterParent]
 
-\newtcbtheorem[number within=\bookoneCounterParent]{bookonequestion}{\bookoneLabelQuestion}{
-  bookone theorem
-}{bookone-question}
-\NewDocumentEnvironment{question}{o O{}}
-  {\IfNoValueTF{#1}{\begin{bookonequestion}[#2]{}{}}{\begin{bookonequestion}[#2]{#1}{}}}
-  {\end{bookonequestion}}
-
-\newtcbtheorem[number within=\bookoneCounterParent]{bookonetheorem}{\bookoneLabelTheorem}{
-  bookone theorem
-}{bookone-theorem}
-\NewDocumentEnvironment{theorem}{o O{}}
-  {\IfNoValueTF{#1}{\begin{bookonetheorem}[#2]{}{}}{\begin{bookonetheorem}[#2]{#1}{}}}
-  {\end{bookonetheorem}}
-
-\newtcbtheorem[number within=\bookoneCounterParent]{bookoneproposition}{\bookoneLabelProposition}{
-  bookone theorem
-}{bookone-proposition}
-\NewDocumentEnvironment{proposition}{o O{}}
-  {\IfNoValueTF{#1}{\begin{bookoneproposition}[#2]{}{}}{\begin{bookoneproposition}[#2]{#1}{}}}
-  {\end{bookoneproposition}}
-
-\newtcbtheorem[number within=\bookoneCounterParent]{bookonelemma}{\bookoneLabelLemma}{
-  bookone theorem
-}{bookone-lemma}
-\NewDocumentEnvironment{lemma}{o O{}}
-  {\IfNoValueTF{#1}{\begin{bookonelemma}[#2]{}{}}{\begin{bookonelemma}[#2]{#1}{}}}
-  {\end{bookonelemma}}
-
-\newtcbtheorem[number within=\bookoneCounterParent]{bookonecorollary}{\bookoneLabelCorollary}{
-  bookone theorem
-}{bookone-corollary}
-\NewDocumentEnvironment{corollary}{o O{}}
-  {\IfNoValueTF{#1}{\begin{bookonecorollary}[#2]{}{}}{\begin{bookonecorollary}[#2]{#1}{}}}
-  {\end{bookonecorollary}}
+\newtheoremstyle{mystyle2}
+  {}{}{}{}{\sffamily}{}{ }
+  {\thmname{#1}\bookoneTheoremNameGap\thmnumber{#2}.\thmnote{\ \textnormal{\textrm{(#3)}}} }
+\theoremstyle{mystyle2}
+\newtheorem{question}{\bookoneLabelQuestion}[\bookoneCounterParent]
+\newtheorem{theorem}{\bookoneLabelTheorem}[\bookoneCounterParent]
+\newtheorem{proposition}{\bookoneLabelProposition}[\bookoneCounterParent]
+\newtheorem{lemma}{\bookoneLabelLemma}[\bookoneCounterParent]
+\newtheorem{corollary}{\bookoneLabelCorollary}[\bookoneCounterParent]
 
 \newtheoremstyle{mystyle3}
   {}{}{}{}{\sffamily}{}{ }
@@ -604,21 +575,13 @@
 \theoremstyle{mystyle3}
 \newtheorem{kaihou}{\bookoneLabelSolutionMethod}[\bookoneCounterParent]
 \newtheorem{kaitou}{\bookoneLabelSolution}[\bookoneCounterParent]
-\newtheorem*{bookoneproof}{\bookoneLabelProof}
-\RenewDocumentEnvironment{proof}{}
-  {\begin{bookoneproof}}
-  {\end{bookoneproof}}
+\renewcommand{\proofname}{\bookoneLabelProof}
 
 \newtheoremstyle{mystyle4}
   {}{}{}{}{\sffamily}{}{ }
-  {\thmname{#1}\bookoneTheoremNameGap\thmnumber{#2}.\,\textnormal{\textrm{(\thmnote{#3})}}\,}
+  {\thmname{#1}\bookoneTheoremNameGap\thmnumber{#2}.\thmnote{\,\textnormal{\textrm{(#3)}}}\,}
 \theoremstyle{mystyle4}
-\newtcbtheorem[number within=\bookoneCounterParent]{bookonedefinition}{\bookoneLabelDefinition}{
-  bookone theorem
-}{bookone-definition}
-\NewDocumentEnvironment{definition}{o O{}}
-  {\IfNoValueTF{#1}{\begin{bookonedefinition}[#2]{}{}}{\begin{bookonedefinition}[#2]{#1}{}}}
-  {\end{bookonedefinition}}
+\newtheorem{definition}{\bookoneLabelDefinition}[\bookoneCounterParent]
 \newtheorem{reference}{\bookoneLabelReference}[\bookoneCounterParent]
 
 \newtheoremstyle{mystyle5}
@@ -640,27 +603,9 @@
 \theoremstyle{mystyle7}
 \newtheorem{Konkyo}{\bookoneLabelJustification}[\bookoneCounterParent]
 \newtheorem{Dougubako}{\bookoneLabelToolbox}[\bookoneCounterParent]
-
-\newtcbtheorem[number within=\bookoneCounterParent]{bookoneGutairei}{\bookoneLabelExample}{
-  bookone theorem
-}{bookone-example}
-\NewDocumentEnvironment{Gutairei}{o O{}}
-  {\IfNoValueTF{#1}{\begin{bookoneGutairei}[#2]{}{}}{\begin{bookoneGutairei}[#2]{#1}{}}}
-  {\end{bookoneGutairei}}
-
-\newtcbtheorem[number within=\bookoneCounterParent]{bookoneReidai}{\bookoneLabelWorkedExample}{
-  bookone theorem
-}{bookone-worked-example}
-\NewDocumentEnvironment{Reidai}{o O{}}
-  {\IfNoValueTF{#1}{\begin{bookoneReidai}[#2]{}{}}{\begin{bookoneReidai}[#2]{#1}{}}}
-  {\end{bookoneReidai}}
-
-\newtcbtheorem[number within=\bookoneCounterParent]{bookoneJishuumondai}{\bookoneLabelExercise}{
-  bookone theorem
-}{bookone-exercise}
-\NewDocumentEnvironment{Jishuumondai}{o O{}}
-  {\IfNoValueTF{#1}{\begin{bookoneJishuumondai}[#2]{}{}}{\begin{bookoneJishuumondai}[#2]{#1}{}}}
-  {\end{bookoneJishuumondai}}
+\newtheorem{Example}{\bookoneLabelExample}[\bookoneCounterParent]
+\newtheorem{Reidai}{\bookoneLabelWorkedExample}[\bookoneCounterParent]
+\newtheorem{Jishuumondai}{\bookoneLabelExercise}[\bookoneCounterParent]
 
 \newenvironment{hutoji}{\sffamily}{}
 \newcommand{\head}[1]{%
@@ -683,7 +628,7 @@
 }
 \countrev{konkyo}{Konkyo}
 \countrev{dougubako}{Dougubako}
-\countrev{gutairei}{Gutairei}
+\countrev{example}{Example}
 \countrev{reidai}{Reidai}
 \countrev{jishuumondai}{Jishuumondai}
 
