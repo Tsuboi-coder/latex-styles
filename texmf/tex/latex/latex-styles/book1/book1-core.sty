@@ -565,6 +565,7 @@
 \theoremstyle{mystyle2}
 \newtheorem{question}{\bookoneLabelQuestion}[\bookoneCounterParent]
 \newtheorem{theorem}{\bookoneLabelTheorem}[\bookoneCounterParent]
+\newtheorem{property}{\bookoneLabelProperty}[\bookoneCounterParent]
 \newtheorem{memo}{\bookoneLabelMemo}[\bookoneCounterParent]
 \newtheorem{proposition}{\bookoneLabelProposition}[\bookoneCounterParent]
 \newtheorem{lemma}{\bookoneLabelLemma}[\bookoneCounterParent]
@@ -597,10 +598,7 @@
   {\thmname{#1}\,\thmnumber{#2}. }
 \theoremstyle{mystyle6}
 
-\newtheoremstyle{mystyle7}
-  {}{}{}{}{\sffamily}{}{ }
-  {\thmname{#1}\bookoneTheoremNameGap\thmnumber{#2}. }
-\theoremstyle{mystyle7}
+\theoremstyle{mystyle2}
 \newtheorem{Konkyo}{\bookoneLabelJustification}[\bookoneCounterParent]
 \newtheorem{Dougubako}{\bookoneLabelToolbox}[\bookoneCounterParent]
 \newtheorem{Example}{\bookoneLabelExample}[\bookoneCounterParent]
@@ -622,8 +620,9 @@
 \newtheorem{groupcontent}{}[\bookoneCounterParent]
 
 \newcommand{\countrev}[2]{%
-  \newenvironment{#1}
-    {\begin{countreset}\begin{#2}}
+  \NewDocumentEnvironment{#1}{o}
+    {\begin{countreset}%
+      \IfNoValueTF{##1}{\begin{#2}}{\begin{#2}[##1]}}%
     {\end{#2}\end{countreset}}%
 }
 \countrev{konkyo}{Konkyo}
